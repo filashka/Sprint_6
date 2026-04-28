@@ -8,7 +8,7 @@ from data import BASE_URL
 class MainPage(BasePage):
     @allure.step("Открыть главную страницу")
     def open(self):
-        self.driver.get(BASE_URL)
+        self.open_page(BASE_URL)
 
     @allure.step("Закрыть баннер с куками")
     def accept_cookies(self):
@@ -45,3 +45,20 @@ class MainPage(BasePage):
     @allure.step("Нажать на логотип «Яндекс»")
     def click_yandex_logo(self):
         self.click_element(MainPageLocators.LOGO_YANDEX)
+
+    @allure.step("Дождаться перехода на страницу заказа")
+    def wait_for_order_page(self):
+        self.wait_for_url_contains(MainPageLocators.ORDER_PAGE_URL)
+
+    @allure.step("Дождаться возврата на главную страницу")
+    def wait_for_main_page(self):
+        self.wait_for_url_to_be(BASE_URL)
+
+    @allure.step("Переключиться на новое окно и получить URL")
+    def switch_to_new_window_and_get_url(self, original_window):
+        self.wait_for_number_of_windows(2)
+        for window_handle in self.get_window_handles():
+            if window_handle != original_window:
+                self.switch_to_window(window_handle)
+                break
+

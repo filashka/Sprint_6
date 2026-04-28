@@ -1,6 +1,8 @@
 import allure
 from datetime import datetime, timedelta
 
+from selenium.webdriver.common.keys import Keys
+
 from pages.base_page import BasePage
 from locators.order_page_locators import OrderPageLocators
 
@@ -47,7 +49,6 @@ class OrderPage(BasePage):
         tomorrow = (datetime.now() + timedelta(days=1)).strftime("%d.%m.%Y")
         self.send_keys(OrderPageLocators.DELIVERY_DATE_INPUT, tomorrow)
         # Нажимаем Enter для подтверждения даты в календаре
-        from selenium.webdriver.common.keys import Keys
         self.find_element(OrderPageLocators.DELIVERY_DATE_INPUT).send_keys(Keys.ENTER)
 
     @allure.step("Выбрать срок аренды: {rent_time}")
@@ -58,15 +59,11 @@ class OrderPage(BasePage):
 
     @allure.step("Выбрать цвет самоката: {color}")
     def set_color(self, color):
-        if color == "black":
-            self.click_element(OrderPageLocators.COLOR_BLACK)
-        elif color == "grey":
-            self.click_element(OrderPageLocators.COLOR_GREY)
+        self.click_element(OrderPageLocators.COLOR_LOCATORS[color])
 
     @allure.step("Заполнить поле «Комментарий»: {comment}")
     def set_comment(self, comment):
-        if comment:
-            self.send_keys(OrderPageLocators.COMMENT_INPUT, comment)
+        self.send_keys(OrderPageLocators.COMMENT_INPUT, comment)
 
     @allure.step("Нажать кнопку «Заказать»")
     def click_order_button(self):
@@ -81,7 +78,8 @@ class OrderPage(BasePage):
         self.set_delivery_date()
         self.set_rent_time(rent_time)
         self.set_color(color)
-        self.set_comment(comment)
+        if comment:
+            self.set_comment(comment)
         self.click_order_button()
         self.confirm_order()
 

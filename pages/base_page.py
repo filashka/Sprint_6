@@ -6,6 +6,9 @@ class BasePage:
     def __init__(self, driver):
         self.driver = driver
 
+    def open_page(self, url):
+        self.driver.get(url)
+
     def find_element(self, locator, timeout=10):
         return WebDriverWait(self.driver, timeout).until(
             EC.visibility_of_element_located(locator)
@@ -39,3 +42,27 @@ class BasePage:
 
     def get_current_url(self):
         return self.driver.current_url
+
+    def wait_for_url_contains(self, url_part, timeout=10):
+        WebDriverWait(self.driver, timeout).until(
+            EC.url_contains(url_part)
+        )
+
+    def wait_for_url_to_be(self, url, timeout=10):
+        WebDriverWait(self.driver, timeout).until(
+            EC.url_to_be(url)
+        )
+
+    def get_current_window_handle(self):
+        return self.driver.current_window_handle
+
+    def get_window_handles(self):
+        return self.driver.window_handles
+
+    def switch_to_window(self, window_handle):
+        self.driver.switch_to.window(window_handle)
+
+    def wait_for_number_of_windows(self, number, timeout=10):
+        WebDriverWait(self.driver, timeout).until(
+            EC.number_of_windows_to_be(number)
+        )

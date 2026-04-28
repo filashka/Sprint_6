@@ -31,6 +31,10 @@ class OrderPageLocators:
     # Чекбоксы цвета самоката
     COLOR_BLACK = (By.ID, "black")
     COLOR_GREY = (By.ID, "grey")
+    COLOR_LOCATORS = {
+        "black": COLOR_BLACK,
+        "grey": COLOR_GREY,
+    }
 
     # --- Кнопки ---
     ORDER_BUTTON = (By.XPATH, ".//div[contains(@class, 'Order_Buttons')]//button[text()='Заказать']")
